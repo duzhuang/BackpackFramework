@@ -1,4 +1,5 @@
 import { IItemData } from "../IItemData";
+import { HandlerRegister } from "./HandlerRegister";
 import { itemConfigs } from "./itemConfigs";
 
 export class ItemLogic {
@@ -8,7 +9,19 @@ export class ItemLogic {
         initItems.forEach(item => {
             this.m_items.set(item.id, item);
         });
+
+        /** 治疗物品 */
+        HandlerRegister.instance.registerHandler("heal", (item, config) => {
+            item.count += config.count;
+        });
+
+        /** 武器物品 */
+        HandlerRegister.instance.registerHandler("weapon", (item, config) => {
+            item.count += config.count;
+        });
     }
+
+
 
     /**
      * 使用物品
@@ -27,21 +40,14 @@ export class ItemLogic {
             return;
         }
 
-        switch (config.type) {
-            case "heal":
-                console.log(`使用 ${itemData.name}，回血 +${config.value}`);
-                break;
-            case "equip":
-                console.log(`使用 ${itemData.name}，装备属性 +${config.attack || config.defense}`);
-                break;
-            default:
-                console.warn(`未找到物品类型为${itemData.type}的处理器`);
-                break;
+        const handler = HandlerRegister.instance.getHandler(config.type);
+        if (!handler) {
+            console.warn(`未找到物品类型为${config.type}的处理器`);
+            return;
         }
 
-        // 更新数量
-        itemData.count--;
-        // 通知道具数量更新
-        cc.game.emit("packbackItemCountUpdate", itemId);
+
+        handler(itemData, config);
+        cc.game.emit("ItemDataChanged", itemData);
     }
 }
