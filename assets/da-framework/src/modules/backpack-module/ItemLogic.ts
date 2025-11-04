@@ -12,7 +12,7 @@ const itemHandlers: Record<string, IHandler> = {
  * 道具逻辑层
  */
 export class ItemLogic {
-    private m_items: Map<number, IItemData> = new Map();
+    private m_items: Map<string, IItemData> = new Map();
 
     constructor(initItems: IItemData[]) {
         initItems.forEach(item => {
@@ -31,7 +31,7 @@ export class ItemLogic {
      * 使用物品
      * @param itemId 物品ID
      */
-    private useBackpackItem(itemId: number) {
+    private useBackpackItem(itemId: string) {
         const item = this.m_items.get(itemId);
         if (!item || item.count === 0) {
             return;

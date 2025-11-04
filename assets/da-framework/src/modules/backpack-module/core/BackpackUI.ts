@@ -19,7 +19,7 @@ export class BackpackUI {
      * @param id 物品ID
      * @returns 物品数据或undefined
      */
-    public getItem(id: number): IItemData | undefined {
+    public getItem(id: string): IItemData | undefined {
         return this.m_list.find(item => item.id === id);
     }
 
@@ -35,7 +35,7 @@ export class BackpackUI {
      * 移除物品
      * @param id 物品ID
      */
-    public removeItem(id: number): void {
+    public removeItem(id: string): void {
         this.m_list = this.m_list.filter(item => item.id !== id);
     }
 
