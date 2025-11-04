@@ -7,8 +7,11 @@ export const itemConfigs: Record<string, any> = {
         "value": 50
     },
     "1002": {
-        "type": "equip",
-        "equipType": "armor",
-        "defense": 10
+        "type": "attack",
+        "attackAmount": 10
+    },
+    "1003": {
+        "type": "defense",
+        "defenseAmount": 10
     }
 }

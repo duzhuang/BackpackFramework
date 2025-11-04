@@ -1,7 +1,8 @@
 import { ItemLogic } from "./core/ItemLogic";
 import { PluginManager } from "./core/PluginManager";
 import { IItemData } from "./core/types";
-import { EquipPlugin } from "./plugins/EquipPlugin";
+import { AttackPlugin } from "./plugins/AttackPlugin";
+import { DefensePlugin } from "./plugins/DefensePlugin";
 import { HealPlugin } from "./plugins/HealPlugin";
 
 export class BackpackModule {
@@ -25,7 +26,8 @@ export class BackpackModule {
     /** 注册插件 */
     private registerPlugins() {
         PluginManager.register(new HealPlugin());
-        PluginManager.register(new EquipPlugin());
+        PluginManager.register(new AttackPlugin());
+        PluginManager.register(new DefensePlugin());
     }
 
     /** 初始化物品逻辑 */

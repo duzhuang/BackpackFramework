@@ -6,4 +6,5 @@ export * from "./core/ItemLogic";
 export * from "./core/types";
 export * from "./config/itemConfigs";
 export * from "./plugins/HealPlugin";
-export * from "./plugins/EquipPlugin";
+export * from "./plugins/AttackPlugin";
+export * from "./plugins/DefensePlugin";

@@ -7,7 +7,7 @@ export class ItemLogic {
      * 物品数据映射表
      */
     private m_items: Map<string, IItemData> = new Map();
-    
+
     /**
      * 物品逻辑层构造函数
      * @param items 物品数据映射表
