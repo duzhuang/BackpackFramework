@@ -1,4 +1,12 @@
 import { IItemData } from "./IItemData";
+import { IHandler } from "./strategy/IHandler";
+import { PotionHandler } from "./strategy/PotionHandler";
+import { WeaponHandler } from "./strategy/WeaponHandler";
+
+const itemHandlers: Record<string, IHandler> = {
+    potion: new PotionHandler(),
+    weapon: new WeaponHandler(),
+};
 
 /**
  * 道具逻辑层
@@ -29,16 +37,16 @@ export class ItemLogic {
             return;
         }
 
-        // 具体执行逻辑
-        if (item.id === 1001) {
-            // 处理道具1001的逻辑
-            console.log("逻辑层：使用药水，回血 +100");
+        // 调用对应的处理器
+        const handler = itemHandlers[item.type];
+        if (!handler) {
+            console.warn(`未找到物品类型为${item.type}的处理器`);
+            return;
         }
 
-        // 更新道具数量
-        item.count--;
-
+        handler.handle(item);
         // 通知道具数量更新
         cc.game.emit("packbackItemCountUpdate", itemId);
     }
+
 }

@@ -3,4 +3,5 @@ export interface IItemData {
     name: string;
     icon: string;
     count: number;
+    type: string;
 }
