@@ -1,7 +1,7 @@
 import { IItemData } from "../IItemData";
 import { itemConfigs } from "./itemConfigs";
 
-export class ItemLogicDriver {
+export class ItemLogic {
     private m_items: Map<string, IItemData> = new Map();
 
     constructor(initItems: IItemData[]) {
