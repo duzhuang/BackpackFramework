@@ -21,7 +21,7 @@
          * @param config 物品使用配置
          */
         useItem(itemId: string) {
-            const itemData = this.m_container.getItem(itemId);
+            const itemData = this.m_container.findItem(itemId);
             if (!itemData) {
                 console.warn(`物品ID${itemId}不存在`);
                 return;
