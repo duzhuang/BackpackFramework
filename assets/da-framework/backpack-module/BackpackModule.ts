@@ -1,3 +1,4 @@
+import { Container } from "./core/Container";
 import { ItemLogic } from "./core/ItemLogic";
 import { PluginManager } from "./core/PluginManager";
 import { IItemData } from "./core/types";
@@ -32,7 +33,8 @@ export class BackpackModule {
 
     /** 初始化物品逻辑 */
     public initItemLogic(items: Map<string, IItemData>) {
-        this.m_itemLogics = new ItemLogic(items);
+        const container = new Container(Array.from(items.values()));
+        this.m_itemLogics = new ItemLogic(container);
     }
 
     /** 获取物品逻辑 */
