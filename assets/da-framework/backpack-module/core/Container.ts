@@ -26,7 +26,7 @@ export class Container {
             existingItem.count += count;
         } else {
             itemData.count = count;
-            this.m_items.set(itemData.id, itemData);
+            this.m_items.set(itemData.id, { ...itemData, count });
         }
         return true;
     }
@@ -79,5 +79,12 @@ export class Container {
      */
     findAllItems(): IItemData[] {
         return Array.from(this.m_items.values());
+    }
+
+    /**
+     * 清空所有物品
+     */
+    clearItems(): void {
+        this.m_items.clear();
     }
 }
