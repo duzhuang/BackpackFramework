@@ -59,6 +59,7 @@ export class Container {
         const existingItem = this.m_items.get(itemId);
         if (existingItem) {
             existingItem.count = count;
+            // 更新物品数量，抛出事件
             return true;
         }
         return false;
