@@ -1,3 +1,4 @@
+import {InventoryEvent } from "./EventBus";
 import { IItemData } from "./types";
 
 /**
@@ -28,6 +29,10 @@ export class Container {
             itemData.count = count;
             this.m_items.set(itemData.id, { ...itemData, count });
         }
+
+        // 添加物品，抛出事件
+        cc.game.emit(InventoryEvent.ITEM_USED, itemData.id);
+
         return true;
     }
 
@@ -60,6 +65,8 @@ export class Container {
         if (existingItem) {
             existingItem.count = count;
             // 更新物品数量，抛出事件
+            cc.game.emit(InventoryEvent.ITEM_COUNT_UPDATED, itemId, count);
+            
             return true;
         }
         return false;
